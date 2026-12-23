@@ -1,0 +1,465 @@
+.growth-chart-container {
+  padding: 0 0 32px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.growth-chart-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.growth-chart-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.8rem;
+}
+
+.back-button {
+  padding: 8px 16px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  transition: all 0.2s;
+}
+
+.back-button:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateX(-2px);
+}
+
+/* Measurement Type Selector */
+.measurement-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.measurement-selector button {
+  padding: 12px 20px;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: all 0.2s;
+  flex: 1;
+  min-width: 120px;
+}
+
+.measurement-selector button:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.measurement-selector button.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* Growth Stats Card */
+.growth-stats-card {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.growth-stats-card h3 {
+  margin: 0 0 15px 0;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+}
+
+.growth-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 12px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.stat-value.percentile-below-5th {
+  color: #FF6B6B;
+}
+
+.stat-value.percentile-5th-25th {
+  color: #FFA726;
+}
+
+.stat-value.percentile-25th-50th,
+.stat-value.percentile-50th-75th {
+  color: #66BB6A;
+}
+
+.stat-value.percentile-75th-95th {
+  color: #42A5F5;
+}
+
+.stat-value.percentile-above-95th {
+  color: #AB47BC;
+}
+
+.stat-value.status-healthy {
+  color: #4CAF50;
+}
+
+.stat-value.status-concern {
+  color: #FF9800;
+}
+
+/* Growth Insights */
+.growth-insights {
+  background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+  border-left: 4px solid #2196F3;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.growth-insights.needs-attention {
+  background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+  border-left-color: #FF9800;
+}
+
+.growth-insights h4 {
+  margin: 0 0 10px 0;
+  color: #1976D2;
+}
+
+.growth-insights.needs-attention h4 {
+  color: #F57C00;
+}
+
+.insight-message {
+  font-size: 1.05rem;
+  margin: 10px 0;
+  color: #424242;
+}
+
+.recommendations {
+  margin-top: 15px;
+}
+
+.recommendations strong {
+  color: #1976D2;
+}
+
+.recommendations ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.recommendations li {
+  margin: 5px 0;
+  color: #424242;
+}
+
+/* Percentile Controls */
+.percentile-controls {
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.percentile-controls h4 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.percentile-toggles {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.percentile-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 6px 12px;
+  background: var(--bg-tertiary);
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.percentile-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.percentile-toggle input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.percentile-toggle span {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Growth Chart */
+.growth-chart {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.growth-chart h3 {
+  margin: 0 0 5px 0;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.chart-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0 0 20px 0;
+}
+
+.no-data-message {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.no-data-message p {
+  margin: 10px 0;
+  font-size: 1.05rem;
+}
+
+/* Custom Tooltip */
+.growth-chart-tooltip {
+  background: white;
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 200px;
+}
+
+.tooltip-age {
+  margin: 0 0 8px 0;
+  color: var(--primary-color);
+  font-size: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 6px;
+}
+
+.tooltip-baby-value {
+  margin: 10px 0;
+  padding: 8px;
+  background: #FFF3F8;
+  border-radius: 6px;
+}
+
+.tooltip-baby-value p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+.value-highlight {
+  color: #FF4081;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.tooltip-date {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.tooltip-percentiles {
+  margin-top: 8px;
+}
+
+.tooltip-percentiles p {
+  margin: 3px 0;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Measurement History Table */
+.measurement-history {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.measurement-history h3 {
+  margin: 0 0 15px 0;
+  color: var(--text-primary);
+}
+
+.measurement-history table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.measurement-history th {
+  background: var(--bg-tertiary);
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.measurement-history td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.measurement-history tr:hover {
+  background: var(--bg-tertiary);
+}
+
+.measurement-history td.percentile-below-5th {
+  color: #FF6B6B;
+  font-weight: 600;
+}
+
+.measurement-history td.percentile-above-95th {
+  color: #AB47BC;
+  font-weight: 600;
+}
+
+/* Growth Info Section */
+.growth-info {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.growth-info h4 {
+  margin: 0 0 12px 0;
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+.growth-info p {
+  margin: 10px 0;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.growth-info ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.growth-info li {
+  margin: 8px 0;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.disclaimer {
+  background: #FFF9C4;
+  padding: 12px;
+  border-left: 4px solid #FBC02D;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  margin-top: 15px !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .growth-chart-container {
+    padding: 15px;
+  }
+
+  .growth-chart-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .measurement-selector button {
+    min-width: 100px;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+
+  .growth-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-value {
+    font-size: 1.3rem;
+  }
+
+  .percentile-toggles {
+    gap: 10px;
+  }
+
+  .percentile-toggle {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+  }
+
+  .measurement-history {
+    font-size: 0.9rem;
+  }
+
+  .measurement-history th,
+  .measurement-history td {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .growth-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .measurement-selector {
+    flex-direction: column;
+  }
+
+  .measurement-selector button {
+    width: 100%;
+  }
+}

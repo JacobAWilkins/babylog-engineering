@@ -1,0 +1,147 @@
+.sync-status {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+}
+
+.sync-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sync-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 14px;
+}
+
+.sync-icon.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sync-text {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.last-sync {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.btn-manual-sync {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.btn-manual-sync:hover {
+  background: var(--bg-primary);
+  border-color: var(--primary-color);
+}
+
+.offline-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.offline-dot {
+  color: #f59e0b;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Status-specific colors */
+.sync-status-synced {
+  border-left: 3px solid #10b981;
+}
+
+.sync-status-syncing {
+  border-left: 3px solid #3b82f6;
+}
+
+.sync-status-offline {
+  border-left: 3px solid #f59e0b;
+}
+
+.sync-status-error {
+  border-left: 3px solid #ef4444;
+}
+
+.sync-status-conflict {
+  border-left: 3px solid #8b5cf6;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sync-status {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .last-sync {
+    display: none;
+  }
+
+  .offline-indicator {
+    font-size: 0.7rem;
+  }
+}
+.sync-status {
+  max-width: min(32rem, calc(100vw - 2rem));
+  flex-wrap: wrap;
+  z-index: 1100;
+  background: var(--bg-secondary, white);
+  color: var(--text-primary, #222);
+}
+
+.sync-status-pending {
+  border-left: 3px solid #d97706;
+}
+
+.sync-status [role="alert"] {
+  flex: 1 1 12rem;
+}

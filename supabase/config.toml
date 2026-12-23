@@ -1,0 +1,31 @@
+project_id = "babylog-disposable-p3"
+
+[api]
+enabled = true
+port = 58321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+
+[db]
+port = 58322
+shadow_port = 58320
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:5173"
+enable_signup = false
+
+[auth.rate_limit]
+sign_in_sign_ups = 200
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+
+[analytics]
+enabled = false

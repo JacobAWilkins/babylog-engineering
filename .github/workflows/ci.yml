@@ -1,0 +1,59 @@
+name: BabyLog CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Match the pinned npm version
+        run: |
+          expected=$(node -p "require('./package.json').engines.npm")
+          if [ "$(npm --version)" != "$expected" ]; then
+            npm install --global "npm@$expected"
+          fi
+          test "$(npm --version)" = "$expected"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --runInBand
+      - run: npm run build
+      - run: npm run test:demo
+
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Match the pinned npm version
+        run: |
+          expected=$(node -p "require('./package.json').engines.npm")
+          if [ "$(npm --version)" != "$expected" ]; then
+            npm install --global "npm@$expected"
+          fi
+          test "$(npm --version)" = "$expected"
+      - run: npm ci
+      - run: npm run db:start
+      - run: npm run test:integration
+      - run: npm run test:local-browser
+      - name: Remove disposable services and volumes
+        if: always()
+        run: npm run db:stop

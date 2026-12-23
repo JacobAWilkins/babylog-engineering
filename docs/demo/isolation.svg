@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" role="img" aria-labelledby="title">
+<title id="title">How the demo stays isolated</title>
+<rect width="1200" height="510" rx="28" fill="#f5f5ff"/>
+<g font-family="system-ui,sans-serif" fill="#20233d">
+<text x="48" y="64" font-size="21" font-weight="700" fill="#5142c9">BabyLog   /   Static release  /  In-memory interactions</text>
+<text x="48" y="133" font-size="42" font-weight="700">How the demo stays isolated</text>
+<g transform="translate(48,185)">
+<rect width="256" height="202" rx="20" fill="#fff" stroke="#dcddee"/>
+<text x="19" y="41" font-size="18" font-weight="700" fill="#5344cb">01</text>
+<text x="19" y="90" font-size="22" font-weight="700">Separate entry</text>
+<g fill="#51566d" font-size="16">
+<text x="19" y="129">Demo HTML and React UI</text>
+<text x="19" y="157">No application bootstrap</text>
+</g>
+</g>
+<path transform="translate(308,286)" stroke="#6256c7" stroke-width="2" fill="none" d="M0 0h17m-7-7 7 7-7 7"/>
+<g transform="translate(330,185)">
+<rect width="256" height="202" rx="20" fill="#fff" stroke="#dcddee"/>
+<text x="19" y="41" font-size="18" font-weight="700" fill="#5344cb">02</text>
+<text x="19" y="90" font-size="22" font-weight="700">Build allowlist</text>
+<g fill="#51566d" font-size="16">
+<text x="19" y="129">React, icons and fixtures</text>
+<text x="19" y="157">One pure retry function</text>
+</g>
+</g>
+<path transform="translate(590,286)" stroke="#6256c7" stroke-width="2" fill="none" d="M0 0h17m-7-7 7 7-7 7"/>
+<g transform="translate(612,185)">
+<rect width="256" height="202" rx="20" fill="#fff" stroke="#dcddee"/>
+<text x="19" y="41" font-size="18" font-weight="700" fill="#5344cb">03</text>
+<text x="19" y="90" font-size="22" font-weight="700">Local session</text>
+<g fill="#51566d" font-size="16">
+<text x="19" y="129">Two fictional profiles</text>
+<text x="19" y="157">Reset restores both</text>
+</g>
+</g>
+<path transform="translate(872,286)" stroke="#6256c7" stroke-width="2" fill="none" d="M0 0h17m-7-7 7 7-7 7"/>
+<g transform="translate(894,185)">
+<rect width="256" height="202" rx="20" fill="#fff" stroke="#dcddee"/>
+<text x="19" y="41" font-size="18" font-weight="700" fill="#5344cb">04</text>
+<text x="19" y="90" font-size="22" font-weight="700">Engineering Lab</text>
+<g fill="#51566d" font-size="16">
+<text x="19" y="129">Simulated queue and server</text>
+<text x="19" y="157">No external connections</text>
+</g>
+</g>
+<text x="48" y="455" font-size="20" fill="#454961">Checked in Chrome with blocked requests and synthetic browser storage canaries.</text>
+</g>
+</svg>
